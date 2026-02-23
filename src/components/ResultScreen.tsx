@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { GachaResult } from '../types';
 import { CapsuleIcon } from './BrandIcons';
+import BannerAd from './BannerAd';
+
+const BANNER_AD_GROUP_ID = 'ait.v2.live.4b3cf8b0f54d4390';
 
 interface ResultScreenProps {
   result: GachaResult;
@@ -12,20 +15,6 @@ interface ResultScreenProps {
 const ResultScreen: React.FC<ResultScreenProps> = ({ result, onRetry, onCollection }) => {
   const [showFallback, setShowFallback] = useState(false);
   const { item } = result;
-
-  const handleShare = async () => {
-    const shareText = `${result.birthYear}년생 오늘의 추억: ${item.name}\n\n"${item.memoryQuote}"\n\n나도 뽑아보기 \uD83D\uDC49`;
-    try {
-      const { share } = await import('@apps-in-toss/web-framework');
-      await share({ text: shareText });
-    } catch {
-      try {
-        await navigator.share({ text: shareText });
-      } catch {
-        await navigator.clipboard.writeText(shareText);
-      }
-    }
-  };
 
   return (
     <main className="pt-14 px-5 pb-8 fade-in" style={{ position: 'relative', zIndex: 1 }}>
@@ -74,13 +63,8 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ result, onRetry, onCollecti
         <div className="memory-quote" style={{ marginTop: 16 }}>{item.memoryQuote}</div>
       </div>
 
-      {/* Share button (free) */}
-      <button className="btn-primary" style={{ marginTop: 20 }} onClick={handleShare}>
-        친구에게 공유하기
-      </button>
-
       {/* Retry button (AD) */}
-      <button className="btn-secondary" style={{ marginTop: 10 }} onClick={onRetry}>
+      <button className="btn-secondary" style={{ marginTop: 20 }} onClick={onRetry}>
         다른 연도로 뽑기 <span className="ad-badge">AD</span>
       </button>
       <p style={{ textAlign: 'center', fontSize: 12, color: 'var(--text-tertiary)', marginTop: 4 }}>
@@ -94,6 +78,11 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ result, onRetry, onCollecti
       <p style={{ textAlign: 'center', fontSize: 12, color: 'var(--text-tertiary)', marginTop: 4 }}>
         광고 시청 후 도감을 확인할 수 있어요
       </p>
+
+      {/* Banner Ad */}
+      <div style={{ marginTop: 24 }}>
+        <BannerAd adGroupId={BANNER_AD_GROUP_ID} />
+      </div>
     </main>
   );
 };
